@@ -12,3 +12,4 @@ I may never attempt too many different languages but I can least list the ones I
 - 2023 - All C#
 - 2024 - All C#
 - 2025 - Python is so back
+- 2026 - Go - how many days will we not complete this year?
