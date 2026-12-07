@@ -3,6 +3,8 @@ package main
 import (
 	"fmt"
 	"os"
+	"slices"
+	"strings"
 )
 
 // The waypoints appear in a repeating pattern of six colors:
@@ -44,6 +46,8 @@ import (
 
 var waypoints []rune = []rune{'r', 'o', 'y', 'g', 'b', 'v'}
 
+var dists map[string]int = map[string]int{"r": 6, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5}
+
 func main() {
 	if len(os.Args) < 2 {
 		println("supply a program like 'roygbv'")
@@ -52,15 +56,34 @@ func main() {
 	program := os.Args[1]
 	println(program)
 
+	fmt.Printf("part 1 totalSteps: %d\n", calcSteps(program))
+	fmt.Printf("part 2 totalSteps: %d\n", part2(program))
+
+}
+
+// the program rybryb could be rearranged into rrbbyy, total of 32
+// The program vrvbvg could be rearranged into rvvvbg, a total distance of 33.
+// The program groovyyoyo could be rearranged for a total distance of 55.
+// The program roygbvroygbvroygbv could be rearranged for a total distance of 103.
+func part2(program string) int {
+	moves := strings.Split(program, "")
+	slices.SortFunc(moves, func(a, b string) int {
+		return dists[b] - dists[a]
+	})
+	// fmt.Printf("slice: %v\n", moves)
+	return calcSteps(strings.Join(moves, ""))
+}
+
+func calcSteps(program string) int {
 	i := 0
 	totalSteps := 0
 	for _, c := range program {
 		currIdx, steps := nextWaypoint(i, c)
-		fmt.Printf("currIdx: %d | steps: %d, waypoint: %c\n", currIdx, steps, waypoints[currIdx])
+		// fmt.Printf("currIdx: %d | steps: %d, waypoint: %c\n", currIdx, steps, waypoints[currIdx])
 		totalSteps += steps
 		i = currIdx
 	}
-	fmt.Printf("totalSteps: %d\n", totalSteps)
+	return totalSteps
 }
 
 func nextWaypoint(currIdx int, nextPoint rune) (int, int) {
